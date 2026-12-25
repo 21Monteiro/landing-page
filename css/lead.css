@@ -1,328 +1,201 @@
 /* ============================================================================
-   21MONTEIRO — FORMULÁRIO DE PRÉ-QUALIFICAÇÃO
-   Modal que aparece antes de mandar o visitante para o WhatsApp.
+   APNS SITES — A CONVERSA ANTES DO WHATSAPP
+   1. Peças com a cara do WhatsApp (também usadas nas conversas da home)
+   2. O formulário, que abre em cima da página como uma conversa
    ========================================================================== */
 
-.lead {
-  position: fixed;
-  inset: 0;
-  z-index: 300;               /* acima do lightbox (200) e do header (100) */
-  display: grid;
-  place-items: center;
-  padding: clamp(.75rem, 3vw, 2rem);
+/* ---- 1. PEÇAS DO WHATSAPP -------------------------------------------------- *
+   Cores do modo claro. O fundo é um desenho próprio, no mesmo estilo.
+   -------------------------------------------------------------------------- */
+.zap {
+  display: flex; flex-direction: column;
+  border-radius: 18px; overflow: hidden;
+  background: #EFEAE2; color: #111B21;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.zap-topo { display: flex; align-items: center; gap: .75rem; padding: .625rem 1rem; background: #008069; color: #fff; }
+.zap-topo > svg { flex: none; width: 22px; height: 22px; }
+.zap-topo p { flex: 1; min-width: 0; line-height: 1.25; }
+.zap-topo b { display: block; font-size: 1.0625rem; font-weight: 600; }
+.zap-topo small { font-size: .8125rem; }
+.zap-foto {
+  flex: none; display: grid; place-items: end center;
+  width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+  background: #DFE5E7; color: #fff;
+}
+.zap-foto img { width: 100%; height: 100%; object-fit: cover; }
+.zap-foto svg { width: 32px; height: 32px; }
+
+.zap-dia {
+  align-self: center; margin-bottom: .5rem; padding: .3125rem .75rem;
+  border-radius: 8px; background: #fff; color: #54656F;
+  font-size: .8125rem; box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
 }
 
+.balao {
+  position: relative; display: flow-root;
+  max-width: min(86%, 25rem);
+  padding: .4375rem .625rem .5rem;
+  border-radius: 8px;
+  background: #fff;
+  color: #111B21;
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+}
+.balao span { display: block; }
+.balao span:first-of-type { margin-top: .5rem; }
+.balao-meu { align-self: flex-end; background: #D9FDD3; }
+.balao.com-ponta { border-top-left-radius: 0; }
+.balao.com-ponta:not(:nth-child(2)) { margin-top: .5rem; }
+.balao.com-ponta::before {
+  content: ""; position: absolute; top: 0; left: -8px;
+  width: 9px; height: 12px; background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.balao-meu.com-ponta { border-radius: 8px 0 8px 8px; }
+.balao-meu.com-ponta::before { left: auto; right: -8px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.zap-hora {
+  float: right; display: inline-flex; align-items: center; gap: .25rem;
+  margin: .5rem 0 -.25rem .875rem;
+  font-size: .75rem; line-height: 1.2; color: #5B6B74;
+}
+.zap-hora svg { width: 17px; height: 11px; color: #53BDEB; }
+
+.zap-pe { display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; background: #F0F2F5; }
+.zap-pe span { flex: 1; padding: .625rem 1rem; border-radius: 999px; background: #fff; color: #667781; font-size: .9375rem; }
+.zap-pe i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #00A884; color: #fff; }
+.zap-pe svg { width: 20px; height: 20px; }
+
+/* ---- 2. O FORMULÁRIO ------------------------------------------------------- */
+.lead {
+  position: fixed; inset: 0;
+  z-index: 300;               /* acima do lightbox (200) e do header (100) */
+  display: grid; place-items: center;
+  padding: 1rem;
+}
 .lead[hidden] { display: none; }
 
-.lead-fundo {
-  position: absolute;
-  inset: 0;
-  background: rgba(2, 9, 26, .88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-
+.lead-fundo { position: absolute; inset: 0; opacity: 0; transition: opacity 260ms ease; }
 .lead.aberto .lead-fundo { opacity: 1; }
 
-/* ---- PAINEL --------------------------------------------------------------- */
 .lead-painel {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 520px);
-  max-height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: clamp(1.5rem, 4vw, 2.25rem);
-  background: linear-gradient(165deg, var(--navy-700), var(--navy-900));
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-lg);
-  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .9);
-  opacity: 0;
-  transform: translateY(18px) scale(.985);
-  transition: opacity 280ms cubic-bezier(.22, 1, .36, 1),
-              transform 280ms cubic-bezier(.22, 1, .36, 1);
+  position: relative; z-index: 1;
+  width: min(100%, 27.5rem);
+  height: min(44rem, 100%);
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 280ms cubic-bezier(.22, 1, .36, 1), transform 280ms cubic-bezier(.22, 1, .36, 1);
 }
-
 .lead.aberto .lead-painel { opacity: 1; transform: none; }
 
-/* Fio de luz no topo, igual ao cartão do hero */
-.lead-painel::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 15%; right: 15%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 148, 43, .8), transparent);
+.lead .zap-topo { flex: none; padding: .625rem .5rem .625rem 1rem; }
+.lead .zap-foto { width: 44px; height: 44px; }
+.lead-seta, .lead-x {
+  flex: none; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; color: #fff;
 }
+.lead-seta { display: none; }
+.lead-seta:hover, .lead-x:hover { background: rgba(255, 255, 255, .14); }
+.lead-seta svg, .lead-x svg { width: 22px; height: 22px; }
 
-.lead-x {
-  position: absolute;
-  top: .875rem; right: .875rem;
-  display: grid;
-  place-items: center;
-  width: 38px; height: 38px;
-  border-radius: var(--raio-full);
-  color: var(--texto-fraco);
-  transition: color var(--transicao), background var(--transicao);
+.lead-conversa {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .25rem;
+  padding: .875rem 1.125rem 1rem;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: #EFEAE2 url("/assets/img/fundo-conversa.svg") 0 0 / 280px;
 }
-
-.lead-x:hover { color: var(--texto); background: var(--superficie-2); }
-.lead-x svg { width: 18px; height: 18px; }
-
-/* ---- CABEÇALHO ------------------------------------------------------------ */
-.lead-topo { margin-bottom: 1.75rem; padding-right: 2.5rem; }
-
-.lead-topo h2 {
-  font-size: var(--t-xl);
-  margin: .375rem 0 .625rem;
-}
-
-.lead-sub {
-  color: var(--texto-suave);
-  font-size: var(--t-sm);
-  line-height: 1.6;
-}
-
-/* ---- ETAPAS --------------------------------------------------------------- *
-   Uma pergunta por vez. O <fieldset> escondido some de verdade (hidden), não
-   só da vista: assim ele sai da ordem de tabulação e do leitor de tela.
-   -------------------------------------------------------------------------- */
-.lead-progresso {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-top: 1.25rem;
-}
-
-.lead-barra {
-  flex: 1;
-  height: 4px;
-  border-radius: var(--raio-full);
-  background: rgba(255, 255, 255, .09);
-  overflow: hidden;
-}
-
-.lead-barra-cheia {
-  display: block;
-  width: 0;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--gradiente-marca);
-  transition: width 320ms cubic-bezier(.22, 1, .36, 1);
-}
-
-.lead-contador {
-  font-size: var(--t-xs);
-  color: var(--texto-fraco);
-  font-variant-numeric: tabular-nums;
-}
-
-.lead-form { display: flex; flex-direction: column; gap: 1.125rem; }
-
-/* Altura mínima para o painel não pular a cada troca de pergunta. */
-.lead-corpo { min-height: 190px; }
-
-.lead-passo {
-  display: flex;
-  flex-direction: column;
-  gap: .75rem;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-
-.lead-passo[hidden] { display: none; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .lead-passo { animation: lead-entra 260ms cubic-bezier(.22, 1, .36, 1); }
-}
-
-@keyframes lead-entra {
-  from { opacity: 0; transform: translateX(14px); }
-  to   { opacity: 1; transform: none; }
-}
-
-.lead-pergunta {
-  padding: 0;
-  font-size: var(--t-md);
-  font-weight: 600;
-  color: var(--texto);
-}
-
-.lead-pergunta span {
-  font-weight: 400;
-  color: var(--texto-fraco);
-}
-
-/* ---- CAMPOS DE TEXTO ------------------------------------------------------ */
-.lead-passo input[type="text"],
-.lead-passo input[type="tel"],
-.lead-passo textarea {
-  width: 100%;
-  padding: .8125rem 1rem;
-  background: rgba(255, 255, 255, .045);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-sm);
-  color: var(--texto);
-  font-family: inherit;
-  transition: border-color var(--transicao), background var(--transicao),
-              box-shadow var(--transicao);
-  /* Impede o zoom automático do Safari no iPhone ao focar um campo */
-  font-size: max(16px, var(--t-sm));
-}
-
-.lead-passo textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
-
-.lead-passo input::placeholder,
-.lead-passo textarea::placeholder { color: var(--texto-fraco); }
-
-.lead-passo input:focus,
-.lead-passo textarea:focus {
-  outline: none;
-  border-color: rgba(255, 126, 0, .6);
-  background: rgba(255, 255, 255, .07);
-  box-shadow: 0 0 0 3px rgba(255, 126, 0, .13);
-}
-
-.lead-passo [aria-invalid="true"] {
-  border-color: rgba(255, 90, 90, .65);
-  background: rgba(255, 90, 90, .06);
-}
-
-/* ---- RESPOSTAS DE ESCOLHA ------------------------------------------------- *
-   O rádio continua lá, só fica invisível: é ele que dá seta do teclado e
-   leitura correta de "opção 2 de 5". O visual é todo do <label>.
-   -------------------------------------------------------------------------- */
-.lead-opcoes { display: flex; flex-direction: column; gap: .5rem; }
-
-.lead-opcao {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  padding: .8125rem 1rem;
-  background: rgba(255, 255, 255, .045);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-sm);
-  color: var(--texto-suave);
-  font-size: max(16px, var(--t-sm));
-  cursor: pointer;
-  transition: border-color var(--transicao), background var(--transicao),
-              color var(--transicao);
-}
-
-.lead-opcao:hover {
-  border-color: var(--borda-forte);
-  background: rgba(255, 255, 255, .07);
-  color: var(--texto);
-}
-
-/* A bolinha é desenhada antes do texto, e o rádio real fica fora da tela. */
-.lead-opcao input {
-  position: absolute;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.lead-opcao::before {
-  content: "";
-  flex: none;
-  width: 18px; height: 18px;
-  border: 2px solid var(--borda-forte);
-  border-radius: 50%;
-  transition: border-color var(--transicao), box-shadow var(--transicao);
-}
-
-.lead-opcao:has(input:checked) {
-  border-color: rgba(255, 126, 0, .55);
-  background: rgba(255, 126, 0, .09);
-  color: var(--texto);
-}
-
-.lead-opcao:has(input:checked)::before {
-  border-color: var(--laranja);
-  box-shadow: inset 0 0 0 4px var(--laranja);
-}
-
-/* O foco mora no rádio escondido, então a moldura vai no rótulo. */
-.lead-opcao:has(input:focus-visible) {
-  outline: 2px solid var(--laranja-cl);
-  outline-offset: 2px;
-}
-
-.lead-erro {
-  font-size: var(--t-xs);
-  color: #FF8A8A;
-  min-height: 1em;
-}
-
-.lead-erro:empty { min-height: 0; }
-
-/* ---- NAVEGAÇÃO ------------------------------------------------------------ */
-.lead-navegacao {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-top: .375rem;
-}
-
-.lead-navegacao [hidden] { display: none; }
-
-.lead-voltar {
-  display: inline-flex;
-  align-items: center;
-  gap: .375rem;
-  padding: .75rem .875rem;
-  border-radius: var(--raio-sm);
-  font-size: var(--t-sm);
-  color: var(--texto-fraco);
-  transition: color var(--transicao), background var(--transicao);
-}
-
-.lead-voltar:hover { color: var(--texto); background: var(--superficie-2); }
-.lead-voltar svg { width: 16px; height: 16px; }
-
-.lead-continuar { flex: 1; padding-block: 1rem; }
-.lead-continuar svg { width: 18px; height: 18px; }
-
-/* ---- ENVIO ---------------------------------------------------------------- */
-.lead-enviar { flex: 1; padding-block: 1rem; }
-.lead-enviar svg { width: 20px; height: 20px; }
-.lead-enviar:disabled { opacity: .75; cursor: wait; transform: none; }
+.lead-conversa > * { flex: none; }
+/* Empurra a conversa para baixo, perto de onde a pessoa escreve */
+.lead-conversa > .zap-dia { margin-top: auto; }
 
 .lead-aviso {
-  font-size: var(--t-xs);
-  color: var(--texto-fraco);
-  text-align: center;
-  line-height: 1.5;
+  align-self: center; max-width: 21rem; margin-bottom: .375rem;
+  padding: .4375rem .75rem; border-radius: 8px;
+  background: #FFEECD; color: #54656F;
+  font-size: .8125rem; line-height: 1.4; text-align: center;
+  box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
 }
+.lead-aviso a { color: #111B21; text-decoration: underline; text-underline-offset: .15em; }
 
-.lead-aviso a {
-  color: var(--texto-suave);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.lead .balao { overflow-wrap: anywhere; white-space: pre-line; }
+.lead-corrigir {
+  margin: -.625rem 0; padding: .625rem .375rem;
+  font: inherit; color: #3F5058;
+  text-decoration: underline; text-underline-offset: .15em;
 }
+.lead-corrigir:hover { color: #111B21; }
 
-.lead-aviso a:hover { color: var(--laranja-cl); }
+.lead-digitando { display: flex; gap: .25rem; padding: .875rem .875rem; }
+.lead-digitando i { width: 7px; height: 7px; border-radius: 50%; background: #8696A0; }
 
-/* ---- MOBILE --------------------------------------------------------------- *
-   Vira uma folha que sobe de baixo, como um app.
-   -------------------------------------------------------------------------- */
+.lead-opcoes { display: grid; gap: .25rem; width: min(86%, 20rem); margin-top: .125rem; }
+.lead-opcao, .lead-abrir {
+  min-height: 44px; padding: .5rem 1rem;
+  border-radius: 8px;
+  background: #fff; color: #00705C;
+  font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center;
+  box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+  transition: background 160ms;
+}
+.lead-opcao:hover { background: #E7F8F2; }
+.lead-abrir {
+  display: grid; place-items: center;
+  width: min(86%, 20rem); margin-top: .125rem;
+  background: #00705C; color: #fff;
+}
+.lead-abrir:hover { background: #005C4B; }
+
+.lead-form { flex: none; background: #F0F2F5; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.lead-form[hidden] { display: none; }
+.lead-erro { padding: .625rem 1.25rem 0; color: #B3261E; font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+.lead-erro:empty { display: none; }
+.lead-escrever { display: flex; align-items: flex-end; gap: .5rem; padding: .5rem .75rem; }
+.lead-campo {
+  flex: 1; min-width: 0; min-height: 46px;
+  padding: .6875rem 1.125rem;
+  border: 1px solid transparent; border-radius: 23px;
+  background: #fff; color: #111B21;
+  font: inherit; font-size: 1rem; line-height: 1.4;   /* 16px: o iPhone não dá zoom */
+  resize: none;
+}
+.lead-campo[hidden] { display: none; }
+.lead-campo::placeholder { color: #667781; opacity: 1; }
+.lead-campo:focus { outline: none; border-color: #00A884; }
+.lead-campo[aria-invalid="true"] { border-color: #B3261E; }
+.lead-campo:disabled { background: #E4E7EA; }
+.lead-enviar {
+  flex: none; display: grid; place-items: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #00A884; color: #fff;
+  transition: background 160ms;
+}
+.lead-enviar:hover { background: #008069; }
+.lead-enviar:disabled { background: #B6C0C5; cursor: default; }
+.lead-enviar svg { width: 22px; height: 22px; margin-left: 2px; }
+
+.lead :is(button, a):focus-visible { outline: 3px solid #111B21; outline-offset: 2px; }
+.lead .zap-topo button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lead .balao, .lead-opcoes, .lead-abrir { animation: lead-entra 260ms cubic-bezier(.22, 1, .36, 1); }
+  .lead-digitando i { animation: lead-ponto 1s infinite ease-in-out; }
+  .lead-digitando i:nth-child(2) { animation-delay: 140ms; }
+  .lead-digitando i:nth-child(3) { animation-delay: 280ms; }
+}
+@keyframes lead-entra { from { opacity: 0; transform: translateY(10px); } }
+@keyframes lead-ponto { 0%, 60%, 100% { transform: none; opacity: .55; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+/* No celular ocupa a tela toda, como o aplicativo. A altura acompanha o teclado. */
 @media (max-width: 560px) {
-  .lead { padding: 0; place-items: end center; }
-
+  .lead { padding: 0; place-items: start stretch; }
   .lead-painel {
     width: 100%;
-    max-height: 92svh;
-    border-radius: var(--raio-lg) var(--raio-lg) 0 0;
-    border-bottom: 0;
-    transform: translateY(100%);
-    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    height: var(--lead-altura, 100dvh);
+    margin-top: var(--lead-topo, 0px);
+    border-radius: 0;
   }
-
-  .lead.aberto .lead-painel { transform: none; }
-  .lead-form { gap: 1rem; }
+  .lead .zap-topo { padding-left: .25rem; gap: .5rem; }
+  .lead-seta { display: grid; }
+  .lead-x { display: none; }
 }

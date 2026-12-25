@@ -1,8 +1,9 @@
 /* ============================================================================
    APNS SITES (apenasites.com.br) — ARQUIVO DE CONTEÚDO
    ----------------------------------------------------------------------------
-   Este é o ÚNICO arquivo que você precisa editar para atualizar o site.
-   Troque textos, links e imagens aqui. O site se monta sozinho.
+   Aqui ficam os projetos, os contatos, o formulário e os depoimentos.
+   Os textos das seções (abertura, formatos, dúvidas) ficam no index.html,
+   para o Google e as IAs lerem sem depender de JavaScript.
    ========================================================================== */
 
 const DADOS = {
@@ -25,19 +26,19 @@ const DADOS = {
 
     // Faixas de investimento (o filtro que separa curioso de cliente).
     investimento: [
-      "A partir de R$ 900",
+      "R$ 990 a R$ 1.500",
       "R$ 1.500 a R$ 3.000",
       "R$ 3.000 a R$ 6.000",
       "Acima de R$ 6.000",
       "Ainda não sei"
     ],
 
-    // Faixa que só existe para certos serviços. R$ 900 é o piso de landing
-    // page: site institucional, e-commerce e página Bio não saem por esse
-    // valor, então a opção some quando a pessoa escolhe outro serviço.
+    // Faixa que só existe para certos serviços, conforme a tabela de preços
+    // de 22/12/2026. A opção some quando a pessoa escolhe outro serviço.
     // Chave = texto exato da faixa, valor = lista de serviços que a liberam.
     investimentoRestrito: {
-      "A partir de R$ 900": ["Landing Page"]
+      "R$ 990 a R$ 1.500": ["Landing Page", "Outro"],
+      "R$ 1.500 a R$ 3.000": ["Landing Page", "One Page", "Site Institucional", "Página Bio", "Outro"]
     },
 
     // Urgência
@@ -82,206 +83,232 @@ const DADOS = {
     behance: "https://www.behance.net/21monteiro"
   },
 
-  /* ---- NÚMEROS DO HERO -------------------------------------------------- */
-  numeros: [
-    { valor: 7,  prefixo: "+", sufixo: " Anos",  rotulo: "de experiência" },
-    { valor: 50, prefixo: "+", sufixo: " Sites", rotulo: "criados" }
-  ],
-
-  /* ---- SERVIÇOS --------------------------------------------------------- */
+  /* ---- SERVIÇOS --------------------------------------------------------- *
+   * Opções da pergunta "O que você precisa?" do formulário. O texto de cada
+   * formato, com o prazo, fica na seção "formatos" do index.html. O nome aqui
+   * precisa ser igual ao data-servico do botão de lá.
+   * -------------------------------------------------------------------- */
   servicos: [
-    {
-      icone: "servicoLanding",
-      titulo: "Landing Page",
-      descricao: "Uma página só, feita para transformar quem chega em contato no WhatsApp.",
-      zap: "Olá! Vim direto do seu portfólio. Gostaria de fazer uma landing page com você."
-    },
-    {
-      icone: "servicoInstitucional",
-      titulo: "Site Institucional",
-      descricao: "O site que mostra o tamanho real da sua empresa para quem pesquisa antes de ligar.",
-      zap: "Olá! Vim direto do seu portfólio. Gostaria de fazer um site institucional com você."
-    },
-    {
-      icone: "servicoEcommerce",
-      titulo: "E-commerce",
-      descricao: "Sua loja vendendo online, com catálogo organizado e compra sem atrito.",
-      zap: "Olá! Vim direto do seu portfólio. Gostaria de fazer um e-commerce com você."
-    },
-    {
-      icone: "servicoBio",
-      titulo: "Página Bio",
-      descricao: "Um link só na bio, levando o cliente direto para onde você quer que ele vá.",
-      zap: "Olá! Vim direto do seu portfólio. Gostaria de fazer uma página Bio com você."
-    }
+    { titulo: "Landing Page" },
+    { titulo: "One Page" },
+    { titulo: "Site Institucional" },
+    { titulo: "Site Interativo" },
+    { titulo: "Loja Virtual" },
+    { titulo: "Página Bio" }
   ],
 
   /* ---- PROJETOS --------------------------------------------------------- *
-   * "imagem"   = o mockup do notebook que aparece no cartão.
-   * "completa" = o print da página inteira, que abre ao clicar (lightbox).
-   * "link"     = site do cliente no ar. Se preencher, aparece um botão
-   *              extra "Visitar site" além do print. Deixe "" se não houver.
-   * "imagemMobile" / "completaMobile" = as mesmas duas imagens, mas com o
-   *              print da versão de celular. Quem abre o site no telefone vê
-   *              o mockup do aparelho e o print do celular, não o do desktop.
-   * "credito"  = selo discreto abaixo da descrição, para o projeto entregue
-   *              por intermédio de uma agência. Deixe "" quando o trabalho
-   *              foi contratado direto pelo cliente.
+   * A ordem daqui é a ordem do site. Os dois primeiros aparecem maiores e os
+   * seis primeiros aparecem antes do botão "ver todos".
+   *
+   * "imagem" / "imagemMobile"     = topo do site no computador e no celular,
+   *              que formam o cartão (gerados por ferramentas/capas.py).
+   * "completa" / "completaMobile" = print da página inteira, que abre ao
+   *              clicar. Sem print de celular, apague os dois campos Mobile.
+   * "link"       = site no ar. Deixe "" se não houver.
+   * "credito"    = trabalho entregue por intermédio de uma agência.
+   * "conceitual" = true quando não é cliente. O cartão mostra
+   *              "Projeto conceitual".
    * -------------------------------------------------------------------- */
   projetos: [
     {
-      imagem: "/assets/img/proj-editoracoerencia.webp",
+      imagem: "/assets/img/capa-wedson.webp",
+      completa: "/assets/img/proj-wedson-completo.webp",
+      imagemMobile: "/assets/img/capa-wedson-mobile.webp",
+      completaMobile: "/assets/img/proj-wedson-mobile-completo.jpg",
+      cliente: "Wedson GBS",
+      categoria: "Landing Page",
+      descricao: "Leva o empresário a dois caminhos, curso ou mentoria, e separa quem ainda está começando antes do contato.",
+      link: "https://wedsongbs.com.br/",
+      credito: ""
+    },
+    {
+      imagem: "/assets/img/capa-editoracoerencia.webp",
       completa: "/assets/img/proj-editoracoerencia-completo.webp",
-      imagemMobile: "/assets/img/proj-editoracoerencia-mobile.webp",
+      imagemMobile: "/assets/img/capa-editoracoerencia-mobile.webp",
       completaMobile: "/assets/img/proj-editoracoerencia-mobile-completo.webp",
       cliente: "Editora Coerência",
-      titulo: "Site Institucional",
       categoria: "Institucional",
-      descricao: "Vitrine dos lançamentos da editora, com leitura fluida do catálogo e caminho curto até a compra.",
+      descricao: "Vitrine dos lançamentos da editora, com o catálogo organizado e caminho curto até a compra.",
       link: "https://editoracoerencia.com.br/",
       credito: "Via agência Realiize"
     },
     {
-      imagem: "/assets/img/proj-conveniocerto.webp",
-      completa: "/assets/img/proj-conveniocerto-completo.webp",
-      imagemMobile: "/assets/img/proj-conveniocerto-mobile.webp",
-      completaMobile: "/assets/img/proj-conveniocerto-mobile-completo.webp",
-      cliente: "Convênio Certo",
-      titulo: "Site Institucional",
-      categoria: "Institucional",
-      descricao: "Site institucional que organiza os planos e facilita o contato de quem procura convênio.",
-      link: "https://conveniocerto.com.br/",
-      credito: "Via agência Realiize"
-    },
-    {
-      imagem: "/assets/img/proj-ift.webp",
+      imagem: "/assets/img/capa-ift.webp",
       completa: "/assets/img/proj-ift-completo.webp",
-      imagemMobile: "/assets/img/proj-ift-mobile.webp",
+      imagemMobile: "/assets/img/capa-ift-mobile.webp",
       completaMobile: "/assets/img/proj-ift-mobile-completo.jpg",
       cliente: "IFT Escola de Pregadores",
-      titulo: "Landing Page",
       categoria: "Landing Page",
-      descricao: "Página de inscrição da turma 2026, com grade, professores e matrícula em um fluxo só.",
+      descricao: "Inscrição da turma 2026, com grade, professores e matrícula em uma página só.",
       link: "https://iftescoladepregadores.com.br/",
       credito: ""
     },
     {
-      imagem: "/assets/img/proj-realiize.webp",
-      completa: "/assets/img/proj-realiize-completo.webp",
-      imagemMobile: "/assets/img/proj-realiize-mobile.webp",
-      completaMobile: "/assets/img/proj-realiize-mobile-completo.jpg",
-      cliente: "Realiize",
-      titulo: "Site Institucional",
+      imagem: "/assets/img/capa-conveniocerto.webp",
+      completa: "/assets/img/proj-conveniocerto-completo.webp",
+      imagemMobile: "/assets/img/capa-conveniocerto-mobile.webp",
+      completaMobile: "/assets/img/proj-conveniocerto-mobile-completo.webp",
+      cliente: "Convênio Certo",
       categoria: "Institucional",
-      descricao: "Site da agência: diagnóstico, método e prova organizados para gerar reunião com empresas.",
-      link: "https://realiize.com.br/",
-      credito: ""
-    },
-    {
-      imagem: "/assets/img/proj-fivon.webp",
-      completa: "/assets/img/proj-fivon-completo.webp",
-      imagemMobile: "/assets/img/proj-fivon-mobile.webp",
-      completaMobile: "/assets/img/proj-fivon-mobile-completo.webp",
-      cliente: "Fivon Marketing",
-      titulo: "Site Institucional",
-      categoria: "Institucional",
-      descricao: "Site da agência, posicionando marketing como construção de ativo e não como verba queimada.",
-      link: "https://fivonmarketing.com.br/",
-      credito: ""
-    },
-    {
-      imagem: "/assets/img/proj-vaccaroco.webp",
-      completa: "/assets/img/proj-vaccaroco-completo.webp",
-      imagemMobile: "/assets/img/proj-vaccaroco-mobile.webp",
-      completaMobile: "/assets/img/proj-vaccaroco-mobile-completo.webp",
-      cliente: "Vaccaro Company",
-      titulo: "Site Institucional",
-      categoria: "Institucional",
-      descricao: "Site do grupo de energia, organizando operação, ativos e autoridade para clientes de grande porte.",
-      link: "https://vaccarocompany.com.br/",
+      descricao: "Organiza os planos de saúde e facilita o contato de quem procura convênio.",
+      link: "https://conveniocerto.com.br/",
       credito: "Via agência Realiize"
     },
     {
-      imagem: "/assets/img/proj-nkrtintas.webp",
+      imagem: "/assets/img/capa-futureof.webp",
+      completa: "/assets/img/proj-futureof-completo.webp",
+      imagemMobile: "/assets/img/capa-futureof-mobile.webp",
+      completaMobile: "/assets/img/proj-futureof-mobile-completo.jpg",
+      cliente: "Future.of",
+      categoria: "Landing Page",
+      descricao: "Página de um encontro presencial de empreendedores, com programação, dúvidas e ingresso no mesmo lugar.",
+      link: "https://futureof.com.br/",
+      credito: ""
+    },
+    {
+      imagem: "/assets/img/capa-nkrtintas.webp",
       completa: "/assets/img/proj-nkrtintas-completo.webp",
-      imagemMobile: "/assets/img/proj-nkrtintas-mobile.webp",
+      imagemMobile: "/assets/img/capa-nkrtintas-mobile.webp",
       completaMobile: "/assets/img/proj-nkrtintas-mobile-completo.webp",
       cliente: "NKR Tintas",
-      titulo: "E-commerce",
-      categoria: "E-commerce",
-      descricao: "Loja online de tintas com catálogo por categoria e compra direta, para a operação de Campinas.",
+      categoria: "Loja Virtual",
+      descricao: "Loja de tintas com catálogo por categoria e ajuda para quem não sabe qual tinta comprar.",
       link: "https://nkrtintasloja.com.br/",
       credito: "Via agência Realiize"
     },
     {
-      imagem: "/assets/img/proj-camisetas.webp",
-      completa: "/assets/img/proj-camisetas-completo.webp",
-      imagemMobile: "/assets/img/proj-camisetas-mobile.webp",
-      completaMobile: "/assets/img/proj-camisetas-mobile-completo.jpg",
-      cliente: "Camisetas para Corrida",
-      titulo: "Landing Page",
-      categoria: "Landing Page",
-      descricao: "Página de camisetas esportivas personalizadas, construída para puxar o pedido direto no WhatsApp.",
-      link: "https://camisetasparacorrida.com.br/",
-      credito: "Via agência First/Fivon"
+      imagem: "/assets/img/capa-vaccaroco.webp",
+      completa: "/assets/img/proj-vaccaroco-completo.webp",
+      imagemMobile: "/assets/img/capa-vaccaroco-mobile.webp",
+      completaMobile: "/assets/img/proj-vaccaroco-mobile-completo.webp",
+      cliente: "Vaccaro Company",
+      categoria: "Institucional",
+      descricao: "Apresenta um grupo de energia para clientes de grande porte, com operação e usinas organizadas.",
+      link: "https://vaccarocompany.com.br/",
+      credito: "Via agência Realiize"
     },
     {
-      imagem: "/assets/img/proj-dompet.webp",
+      imagem: "/assets/img/capa-realiize.webp",
+      completa: "/assets/img/proj-realiize-completo.webp",
+      imagemMobile: "/assets/img/capa-realiize-mobile.webp",
+      completaMobile: "/assets/img/proj-realiize-mobile-completo.jpg",
+      cliente: "Realiize",
+      categoria: "Institucional",
+      descricao: "Explica o método da agência e leva a empresa interessada até o pedido de diagnóstico.",
+      link: "https://realiize.com.br/",
+      credito: ""
+    },
+    {
+      imagem: "/assets/img/capa-dompet.webp",
       completa: "/assets/img/proj-dompet-completo.webp",
-      imagemMobile: "/assets/img/proj-dompet-mobile.webp",
+      imagemMobile: "/assets/img/capa-dompet-mobile.webp",
       completaMobile: "/assets/img/proj-dompet-mobile-completo.jpg",
       cliente: "Dom Pet Resort",
-      titulo: "Site Institucional",
       categoria: "Institucional",
-      descricao: "Apresentação completa da estrutura do resort, com foco em gerar reservas pelo WhatsApp.",
+      descricao: "Mostra a estrutura do resort e leva o tutor para a reserva no WhatsApp.",
       link: "https://dompetresort.com.br/",
       credito: "Via agência Realiize"
     },
     {
-      imagem: "/assets/img/proj-vaccaroconsulting.webp",
+      imagem: "/assets/img/capa-vaccaroconsulting.webp",
       completa: "/assets/img/proj-vaccaroconsulting-completo.webp",
-      imagemMobile: "/assets/img/proj-vaccaroconsulting-mobile.webp",
+      imagemMobile: "/assets/img/capa-vaccaroconsulting-mobile.webp",
       completaMobile: "/assets/img/proj-vaccaroconsulting-mobile-completo.jpg",
       cliente: "Vaccaro Consulting",
-      titulo: "Landing Page",
       categoria: "Landing Page",
-      descricao: "Página de análise da conta de energia, feita para captar empresas que querem reduzir custo fixo.",
+      descricao: "Recebe a conta de energia da empresa para análise, direto pela página.",
       link: "https://vaccaroconsulting.com.br/",
       credito: "Via agência Realiize"
     },
     {
-      imagem: "/assets/img/proj-dominicci.webp",
+      imagem: "/assets/img/capa-fivon.webp",
+      completa: "/assets/img/proj-fivon-completo.webp",
+      imagemMobile: "/assets/img/capa-fivon-mobile.webp",
+      completaMobile: "/assets/img/proj-fivon-mobile-completo.webp",
+      cliente: "Fivon Marketing",
+      categoria: "Institucional",
+      descricao: "Apresenta a agência e conduz a empresa até a consultoria.",
+      link: "https://fivonmarketing.com.br/",
+      credito: ""
+    },
+    {
+      imagem: "/assets/img/capa-dominicci.webp",
       completa: "/assets/img/proj-dominicci-completo.webp",
-      imagemMobile: "/assets/img/proj-dominicci-mobile.webp",
+      imagemMobile: "/assets/img/capa-dominicci-mobile.webp",
       completaMobile: "/assets/img/proj-dominicci-mobile-completo.webp",
       cliente: "Dominicci Contabilidade",
-      titulo: "Site Institucional",
       categoria: "Institucional",
-      descricao: "Site que apresenta os serviços contábeis e encurta o caminho entre a dúvida e o contato.",
+      descricao: "Mostra os serviços contábeis e encurta o caminho entre a dúvida e o contato.",
       link: "https://dominiccicontabilidade.com.br/",
       credito: ""
     },
     {
-      imagem: "/assets/img/proj-essencia.webp",
+      imagem: "/assets/img/capa-camisetas.webp",
+      completa: "/assets/img/proj-camisetas-completo.webp",
+      imagemMobile: "/assets/img/capa-camisetas-mobile.webp",
+      completaMobile: "/assets/img/proj-camisetas-mobile-completo.jpg",
+      cliente: "Camisetas para Corrida",
+      categoria: "Landing Page",
+      descricao: "Camisetas esportivas personalizadas, com o pedido feito direto pelo WhatsApp.",
+      link: "https://camisetasparacorrida.com.br/",
+      credito: "Via agência First/Fivon"
+    },
+    {
+      imagem: "/assets/img/capa-essencia.webp",
       completa: "/assets/img/proj-essencia-completo.webp",
-      imagemMobile: "/assets/img/proj-essencia-mobile.webp",
+      imagemMobile: "/assets/img/capa-essencia-mobile.webp",
       completaMobile: "/assets/img/proj-essencia-mobile-completo.webp",
       cliente: "Essência Audiovisual",
-      titulo: "Landing Page",
       categoria: "Landing Page",
-      descricao: "Página da produtora, feita para transformar visitante em conversa sobre projeto de vídeo.",
+      descricao: "Página da produtora, para quem procura vídeo profissional pedir uma conversa.",
       link: "https://essenciaudiovisual.com.br/",
       credito: ""
     },
     {
-      imagem: "/assets/img/proj-equilibrium.png",
+      imagem: "/assets/img/capa-equilibrium.webp",
       completa: "/assets/img/proj-equilibrium-completo.webp",
       cliente: "Equilibrium",
-      titulo: "Página Bio",
       categoria: "Página Bio",
-      descricao: "Todos os canais da marca reunidos em uma página só, pensada para o link da bio do Instagram.",
+      descricao: "Todos os canais da marca em um link só, para a bio do Instagram.",
       link: "",
       credito: ""
+    },
+    {
+      imagem: "/assets/img/capa-frutograo.webp",
+      completa: "/assets/img/proj-frutograo-completo.webp",
+      imagemMobile: "/assets/img/capa-frutograo-mobile.webp",
+      completaMobile: "/assets/img/proj-frutograo-mobile-completo.webp",
+      cliente: "Fruto Grão Café",
+      categoria: "Loja Virtual",
+      descricao: "Loja de cafés em que a pessoa escolhe a torra, a moagem e o kit sem sair da página.",
+      link: "",
+      credito: "",
+      conceitual: true
+    },
+    {
+      imagem: "/assets/img/capa-monteirosbarber.webp",
+      completa: "/assets/img/proj-monteirosbarber-completo.webp",
+      imagemMobile: "/assets/img/capa-monteirosbarber-mobile.webp",
+      completaMobile: "/assets/img/proj-monteirosbarber-mobile-completo.jpg",
+      cliente: "Monteiro's Barber",
+      categoria: "Site com agendamento",
+      descricao: "Barbearia fictícia em que o cliente escolhe o corte, o barbeiro e o horário pelo site.",
+      link: "https://monteiros-barber.netlify.app/",
+      credito: "",
+      conceitual: true
+    },
+    {
+      imagem: "/assets/img/capa-doomsday.webp",
+      completa: "/assets/img/proj-doomsday-completo.webp",
+      imagemMobile: "/assets/img/capa-doomsday-mobile.webp",
+      completaMobile: "/assets/img/proj-doomsday-mobile-completo.webp",
+      cliente: "Doomsday",
+      categoria: "Site Interativo",
+      descricao: "Estudo de página de lançamento de filme, sem vínculo com a Marvel ou a Disney.",
+      link: "",
+      credito: "",
+      conceitual: true
     }
   ],
 

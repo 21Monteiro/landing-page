@@ -838,23 +838,15 @@
    Paleta oficial: laranja #FF7E00 · carvão #1B1B1B · creme #E8DFC9 · marrom #8A6A3F
    ========================================================================== */
 
+/* A Augustus do manual não carrega em navegador: o arquivo tem tabelas
+   sobrepostas e o Chrome o rejeita ("OTS parsing error"), então os títulos
+   caíam em Times New Roman. A Playfair Display Black é a substituta indicada
+   na Base de Conhecimento, com o mesmo peso da logo. */
 @font-face {
-  font-family: "Augustus";
-  src: url("/assets/fonts/augustus.ttf") format("truetype");
-  font-weight: 400;
+  font-family: "Playfair APNS";
+  src: url("/assets/fonts/playfair-display-black.woff2") format("woff2");
+  font-weight: 400 900;
   font-display: swap;
-}
-
-/* O "?" da Augustus é um glifo ornamental, com a volta virada para o lado
-   errado: em um título grande ele parece um caractere quebrado. Esta face
-   desvia só esse caractere (e o "¿") para uma fonte de texto comum. Como
-   vem depois da declaração acima, ela vence para o intervalo que cobre.
-   Se nenhuma das locais existir, a face é inválida e o navegador cai na
-   próxima família da pilha — que também desenha um "?" normal. */
-@font-face {
-  font-family: "Augustus";
-  src: local("Inter"), local("Segoe UI"), local("Helvetica Neue"), local("Arial");
-  unicode-range: U+003F, U+00BF;
 }
 
 body.marca-apns {
@@ -885,17 +877,13 @@ body.marca-apns {
   --gradiente-marca: linear-gradient(135deg, #FF7E00 0%, #E06A00 100%);
   --brilho-marca: 0 0 0 1px rgba(255, 126, 0, .4), 0 14px 44px -14px rgba(255, 126, 0, .55);
 
-  --fonte-display: "Augustus", "Times New Roman", serif;
+  --fonte-display: "Playfair APNS", Georgia, serif;
 
   background: var(--bg);
   color: var(--texto);
 }
 
-/* ---- TIPOGRAFIA DE DISPLAY ------------------------------------------------ *
-   A Augustus não possui caixa baixa: minúsculas viram versalete. Por isso
-   todo display vai em caixa alta — que é exatamente como o manual da marca
-   apresenta os títulos.
-   -------------------------------------------------------------------------- */
+/* ---- TIPOGRAFIA DE DISPLAY: sempre em caixa alta, como no manual --------- */
 .marca-apns .display,
 .marca-apns .hero-titulo .linha-2,
 .marca-apns .secao-titulo,
@@ -986,7 +974,7 @@ body.marca-apns {
 .marca-apns .pilares li { align-items: flex-start; }
 .marca-apns .pilares svg { margin-top: 2px; }
 
-/* "trás" no hero: a Augustus não tem itálico, então o <em>
+/* "trás" no hero: a fonte de título não tem itálico, então o <em>
    marca sentido sem inclinar (o navegador simularia uma oblíqua feia). */
 .marca-apns .hero-titulo em {
   font-style: normal;

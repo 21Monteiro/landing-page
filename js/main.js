@@ -21,12 +21,6 @@
     site: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20"/></svg>',
     email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
     cerebro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.6 6.5a3 3 0 0 0 .4-1.375"/><path d="M6 5.125A3 3 0 0 0 6.4 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>',
-    /* Ícones dos tipos de site. Inline e em currentColor: acompanham a cor
-       da marca sozinhos, sem o filtro que achatava os SVGs antigos. */
-    servicoLanding: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><path d="M3 8h18"/><circle cx="6" cy="5.75" r=".5" fill="currentColor"/><path d="M7 11.5h10M7 14.5h6"/><path d="M14.5 16.5h3.2a1.6 1.6 0 0 1 0 3.2h-3.2a1.6 1.6 0 0 1 0-3.2z"/></svg>',
-    servicoInstitucional: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2V21"/><path d="M15 10.5h3a2 2 0 0 1 2 2V21"/><path d="M2.5 21h19"/><path d="M8 7.5h3M8 11h3M8 14.5h3"/><path d="M17.5 14.5v3"/></svg>',
-    servicoEcommerce: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h15l-1.1 11.6a2 2 0 0 1-2 1.9H7.6a2 2 0 0 1-2-1.9z"/><path d="M8.5 10.5V6.2a3.5 3.5 0 0 1 7 0v4.3"/></svg>',
-    servicoBio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.8"/><path d="M10.5 4.6h3"/><rect x="8.5" y="8" width="7" height="2.6" rx="1.3"/><rect x="8.5" y="12" width="7" height="2.6" rx="1.3"/><rect x="8.5" y="16" width="7" height="2.6" rx="1.3"/></svg>',
 
     seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     setaExterna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
@@ -107,6 +101,9 @@
         if (entrada.isIntersecting) {
           links.forEach((l) => l.removeAttribute("aria-current"));
           link.setAttribute("aria-current", "true");
+        } else {
+          // Saiu da seção: sem isso o último item ficava marcado no topo
+          link.removeAttribute("aria-current");
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
@@ -169,53 +166,6 @@
     alvos.forEach((a) => obs.observe(a));
   }
 
-  /* ---- CONTADORES ANIMADOS ----------------------------------------------- */
-  function iniciarContadores() {
-    const alvos = $$("[data-contador]");
-    if (!alvos.length) return;
-
-    const animar = (el) => {
-      const destino = Number(el.dataset.contador) || 0;
-      if (semMovimento) { el.textContent = destino; return; }
-
-      const duracao = 1400;
-      const inicio  = performance.now();
-
-      const passo = (agora) => {
-        const p = Math.min((agora - inicio) / duracao, 1);
-        // easeOutExpo
-        const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-        el.textContent = Math.round(destino * e);
-        if (p < 1) requestAnimationFrame(passo);
-      };
-
-      requestAnimationFrame(passo);
-    };
-
-    const obs = new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada) => {
-        if (!entrada.isIntersecting) return;
-        animar(entrada.target);
-        obs.unobserve(entrada.target);
-      });
-    }, { threshold: 0.5 });
-
-    alvos.forEach((a) => obs.observe(a));
-  }
-
-  /* ---- BRILHO QUE SEGUE O CURSOR (cards de serviço) ---------------------- */
-  function iniciarBrilho() {
-    if (semMovimento || !window.matchMedia("(hover: hover)").matches) return;
-
-    $$(".servico").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
-  }
-
   /* ---- BOTÃO FLUTUANTE DO WHATSAPP --------------------------------------- */
   function iniciarZapFlutuante() {
     const zap = $(".zap-flutuante");
@@ -230,75 +180,117 @@
      MONTAGEM DO CONTEÚDO A PARTIR DE dados.js
      ===================================================================== */
 
-  function montarServicos() {
-    const alvo = $("#lista-servicos");
-    if (!alvo || !window.DADOS) return;
-
-    alvo.innerHTML = DADOS.servicos.map((s) => `
-      <article class="cartao servico revelar">
-        <div class="servico-icone">${ICONES[s.icone] || ICONES.site}</div>
-        <h3>${escapar(s.titulo)}</h3>
-        <p>${escapar(s.descricao)}</p>
-        <a class="btn btn-contorno" href="${escapar(linkZap(DADOS.contato.whatsapp, s.zap))}"
-           target="_blank" rel="noopener">
-          Tenho interesse ${ICONES.seta}
-        </a>
-      </article>
-    `).join("");
-  }
-
-  function montarNumeros() {
-    const alvo = $("#lista-numeros");
-    if (!alvo || !window.DADOS) return;
-
-    alvo.innerHTML = DADOS.numeros.map((n) => `
-      <div class="prova">
-        <span class="prova-valor">
-          ${escapar(n.prefixo || "")}<span data-contador="${escapar(n.valor)}">0</span>${escapar(n.sufixo || "")}
-        </span>
-        <span class="prova-rotulo">${escapar(n.rotulo)}</span>
-      </div>
-    `).join("");
-  }
+  /* Grade de projetos: mostra os seis primeiros, o botão abre o resto e os
+     filtros mostram tudo de um tipo. */
+  const PROJETOS_NA_ABERTURA = 4;
 
   function montarProjetos() {
-    const alvo = $("#trilho-projetos");
+    const alvo = $("#lista-projetos");
     if (!alvo || !window.DADOS) return;
 
     alvo.innerHTML = DADOS.projetos.map((p, i) => {
-      const temSite = p.link && p.link !== "#";
+      const nome = escapar(p.cliente);
+      const tipo = escapar(p.categoria);
+      const nota = p.conceitual ? "Projeto conceitual" : p.credito;
 
-      // O mockup é um botão: clicar abre o print da página inteira.
-      // Se além disso houver site no ar, ganha um segundo link.
       return `
-        <article class="cartao projeto revelar">
-          <button class="projeto-midia" type="button" data-lightbox="${i}"
-                  aria-label="Ver a página completa do projeto ${escapar(p.titulo)} para ${escapar(p.cliente)}">
-            <span class="projeto-tag">${escapar(p.categoria)}</span>
-            <picture>
-              ${p.imagemMobile ? `<source media="(max-width: 767px)" srcset="${escapar(p.imagemMobile)}">` : ""}
-              <img src="${escapar(p.imagem)}" alt="Site da ${escapar(p.cliente)} em um mockup" loading="lazy">
-            </picture>
-            <span class="projeto-lupa">${ICONES.lupa}<span>Ver página completa</span></span>
+        <article class="projeto" data-tipo="${tipo}${p.conceitual ? "|Conceitual" : ""}">
+          <button class="projeto-tela" type="button" data-lightbox="${i}" aria-label="Ver a página completa: ${nome}">
+            <img class="projeto-desktop" src="${escapar(p.imagem)}" alt="" width="1120" height="700" loading="lazy">
+            ${p.imagemMobile ? `<img class="projeto-celular" src="${escapar(p.imagemMobile)}" alt="" width="360" height="720" loading="lazy">` : ""}
           </button>
-          <div class="projeto-corpo">
-            <span class="projeto-cliente">${escapar(p.cliente)}</span>
-            <h3>${escapar(p.titulo)}</h3>
+          <div class="projeto-info">
+            <h3>${nome}</h3>
+            <p class="projeto-tipo">${tipo}${nota ? ` <span>${escapar(nota)}</span>` : ""}</p>
             <p>${escapar(p.descricao)}</p>
-            ${p.credito ? `<p class="projeto-credito">${escapar(p.credito)}</p>` : ""}
-            <div class="projeto-acoes">
-              <button class="projeto-link" type="button" data-lightbox="${i}">
-                Ver página completa ${ICONES.lupa}
-              </button>
-              ${temSite ? `
-                <a class="projeto-link projeto-link-site" href="${escapar(p.link)}" target="_blank" rel="noopener">
-                  Visitar site ${ICONES.setaExterna}
-                </a>` : ""}
+            <div class="projeto-links">
+              <button type="button" data-lightbox="${i}" aria-label="Ver a página inteira: ${nome}">ver a página inteira</button>
+              ${p.link ? `<a href="${escapar(p.link)}" target="_blank" rel="noopener" aria-label="Abrir o site: ${nome}">abrir o site ${ICONES.setaExterna}</a>` : ""}
             </div>
           </div>
         </article>
       `;
     }).join("");
+
+    const cartoes = $$(".projeto", alvo);
+    const filtros = $(".filtros");
+    const verMais = $("#ver-mais");
+    const trilho  = $("#mais-projetos");
+    const lista   = $(".trilho-lista", trilho);
+    const setas   = $$("[data-passo]", trilho);
+    let aberto = false;
+
+    const atualizarSetas = () => {
+      const fim = lista.scrollWidth - lista.clientWidth;
+      setas[0].disabled = lista.scrollLeft < 4;
+      setas[1].disabled = lista.scrollLeft > fim - 4;
+    };
+
+    // Os primeiros do filtro vão para a grade; o resto, para a fileira
+    const aplicar = (tipo) => {
+      const escolhidos = cartoes.filter((c) => !tipo || c.dataset.tipo.split("|").includes(tipo));
+      const resto = escolhidos.slice(PROJETOS_NA_ABERTURA);
+      alvo.replaceChildren(...escolhidos.slice(0, PROJETOS_NA_ABERTURA));
+      lista.replaceChildren(...resto);
+      trilho.hidden = !aberto || !resto.length;
+      verMais.hidden = aberto || !resto.length;
+      verMais.textContent = resto.length === 1 ? "ver mais 1 projeto" : `ver mais ${resto.length} projetos`;
+      lista.scrollLeft = 0;
+      atualizarSetas();
+    };
+
+    if (filtros) {
+      const tipos = [
+        ["", "Todos"], ["Landing Page", "Landing page"], ["Institucional", "Institucional"],
+        ["Loja Virtual", "Loja virtual"], ["Conceitual", "Conceituais"]
+      ].filter(([t]) => !t || cartoes.some((c) => c.dataset.tipo.split("|").includes(t)));
+
+      filtros.innerHTML = tipos.map(([t, rotulo], i) =>
+        `<button type="button" data-filtro="${escapar(t)}" aria-pressed="${i === 0}">${escapar(rotulo)}</button>`
+      ).join("");
+
+      filtros.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filtro]");
+        if (!b) return;
+        $$("button", filtros).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        aplicar(b.dataset.filtro);
+      });
+    }
+
+    verMais.addEventListener("click", () => {
+      aberto = true;
+      verMais.setAttribute("aria-expanded", "true");
+      verMais.hidden = true;
+      trilho.hidden = false;
+      atualizarSetas();
+      // O botão some: o foco vai para o primeiro projeto que acabou de aparecer
+      $(".projeto-tela", lista)?.focus({ preventScroll: true });
+    });
+
+    setas.forEach((b) => b.addEventListener("click", () => {
+      const passo = lista.firstElementChild.offsetWidth + 24;
+      const quantos = Math.max(1, Math.floor(lista.clientWidth / passo));
+      const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lista.scrollBy({ left: Number(b.dataset.passo) * passo * quantos, behavior: calmo ? "auto" : "smooth" });
+    }));
+    lista.addEventListener("scroll", atualizarSetas, { passive: true });
+    window.addEventListener("resize", atualizarSetas);
+
+    aplicar("");
+  }
+
+  /* As duas conversas de exemplo aparecem balão por balão, uma vez só */
+  function iniciarConversas() {
+    const alvo = $(".conversas");
+    if (!alvo || semMovimento) return;
+    alvo.classList.add("esperando");
+    const obs = new IntersectionObserver(([entrada]) => {
+      if (!entrada.isIntersecting) return;
+      alvo.classList.remove("esperando");
+      alvo.classList.add("tocando");
+      obs.disconnect();
+    }, { threshold: 0.25 });
+    obs.observe(alvo);
   }
 
   function montarDepoimentos() {
@@ -314,6 +306,7 @@
       return;
     }
 
+    if (secao) secao.hidden = false;
     alvo.innerHTML = DADOS.depoimentos.map((d) => `
       <article class="cartao depoimento revelar">
         <div class="estrelas" role="img" aria-label="${escapar(d.nota)} de 5 estrelas">
@@ -425,7 +418,7 @@
               ${ICONES.telaCelular}<span>Celular</span>
             </button>
           </div>
-          <a class="btn btn-primario lightbox-cta" href="#">Quero um site assim</a>
+          <a class="btn btn-primario lightbox-cta" href="#">quero um site assim</a>
         </footer>
       </div>
     `;
@@ -452,7 +445,7 @@
 
       const mobile = vista === "mobile";
       elImg.src = (mobile && p.completaMobile) || p.completa || p.imagem;
-      elImg.alt = `Página completa do projeto ${p.titulo} para ${p.cliente}` +
+      elImg.alt = `Página completa: ${p.cliente}` +
                   (mobile ? ", na versão de celular" : "");
       elImg.classList.toggle("lightbox-img-mobile", mobile);
       elRolagem.scrollTop = 0;
@@ -468,13 +461,13 @@
       const p = DADOS.projetos[indice];
 
       elCliente.textContent = p.cliente;
-      elTitulo.textContent  = p.titulo;
+      elTitulo.textContent  = p.conceitual ? `${p.categoria} · Projeto conceitual` : p.categoria;
 
       aplicarVista();
 
       elCta.href = linkZap(
         DADOS.contato.whatsapp,
-        `Olá! Vi o projeto da ${p.cliente} no seu portfólio e gostaria de algo parecido.`
+        `Olá! Vi o projeto ${p.cliente} no site da APNS e gostaria de algo parecido.`
       );
       elCta.target = "_blank";
       elCta.rel = "noopener";
@@ -585,8 +578,6 @@
   /* ---- INICIALIZAÇÃO ----------------------------------------------------- */
   function iniciar() {
     // 1) Conteúdo primeiro — os observers precisam dos elementos no DOM
-    montarNumeros();
-    montarServicos();
     montarProjetos();
     montarDepoimentos();
     montarBio();
@@ -597,21 +588,13 @@
     iniciarMenuMobile();
     iniciarNavAtiva();
     iniciarRevelar();
-    iniciarContadores();
-    iniciarBrilho();
+    iniciarConversas();
     iniciarZapFlutuante();
     iniciarLightbox();
     iniciarProgresso();
     iniciarGrao();
 
-    // 3) Carrossel de projetos (carousel.js)
-    if (typeof window.iniciarCarrossel === "function") {
-      window.iniciarCarrossel(".carrossel");
-    }
   }
-
-  // Expõe os ícones para o carousel.js
-  window.ICONES_21M = ICONES;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", iniciar);

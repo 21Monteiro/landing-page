@@ -2,11 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<!-- Só carrega código e envia dados para os endereços desta lista. Ferramenta nova (chat, mapa, vídeo) precisa entrar aqui -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com; frame-src https://www.googletagmanager.com https://www.facebook.com; form-action 'self' https://www.facebook.com; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/js/https.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1B1B1B">
 
-<title>APNS Sites · Sites Estratégicos para Grandes Resultados</title>
-<meta name="description" content="Sua empresa evoluiu e o site ficou para trás. Assumo o projeto do começo ao fim: estratégia, textos, design e publicação. Veja os projetos no ar.">
+<title>Criação de sites e landing pages · APNS Sites</title>
+<meta name="description" content="Quando procuram o que você faz, sua empresa aparece? Crio sites e landing pages preparados para quem procura no Google e nas IAs. Veja os projetos e peça um orçamento.">
 <meta name="author" content="APNS Sites">
 <link rel="canonical" href="https://apenasites.com.br/">
 <meta property="og:url" content="https://apenasites.com.br/">
@@ -15,9 +19,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="APNS Sites">
-<meta property="og:title" content="APNS Sites · Sites Estratégicos para Grandes Resultados">
-<meta property="og:description" content="Sua empresa é melhor do que o site mostra. Eu assumo o projeto inteiro e te devolvo pronto.">
-<meta property="og:image" content="https://apenasites.com.br/assets/img/proj-editoracoerencia.webp">
+<meta property="og:title" content="Quando procuram o que você faz, sua empresa aparece?">
+<meta property="og:description" content="Sites e landing pages preparados para quem procura, com contatos que chegam sabendo o que você vende.">
+<meta property="og:image" content="https://apenasites.com.br/assets/img/og-apns.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="/assets/img/icone-apns.png" type="image/png">
@@ -32,11 +36,12 @@
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="/css/portfolio.css">
 <link rel="stylesheet" href="/css/lead.css">
+<link rel="stylesheet" href="/css/home.css">
 <link rel="stylesheet" href="/css/consentimento.css">
 
 <!-- Carrega o hero o quanto antes -->
-<link rel="preload" as="font" type="font/ttf" href="/assets/fonts/augustus.ttf" crossorigin>
-<link rel="preload" as="image" href="/assets/img/hero-bg.webp">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/playfair-display-black.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/vitor-monteiro-retrato.webp" imagesrcset="/assets/img/vitor-monteiro-retrato-640.webp 640w, /assets/img/vitor-monteiro-retrato.webp 1087w" imagesizes="(min-width: 960px) 42vw, 100vw">
 
 <!-- Dados estruturados para o Google -->
 <script type="application/ld+json">
@@ -46,7 +51,16 @@
   "name": "APNS Sites",
   "alternateName": "Apenas Sites",
   "slogan": "Do planejamento ao resultado.",
-  "description": "Sites estratégicos para grandes resultados: estratégia, design e desenvolvimento.",
+  "description": "Criação de landing pages, one pages, sites institucionais, sites interativos e lojas virtuais para empresas e prestadores de serviço.",
+  "image": "https://apenasites.com.br/assets/img/og-apns.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bragança Paulista", "addressRegion": "SP", "addressCountry": "BR" },
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing page" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "One page" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site institucional" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site interativo" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Loja virtual" } }
+  ],
   "url": "https://apenasites.com.br/",
   "email": "apnssites@gmail.com",
   "taxID": "69.586.869/0001-66",
@@ -57,6 +71,78 @@
     "https://www.instagram.com/apenasites/",
     "https://www.youtube.com/@21Monteiro",
     "https://www.behance.net/21monteiro"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto custa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende do formato e do tamanho do projeto. Você responde as perguntas e eu volto com o valor, sem compromisso. Hospedagem e domínio são contratados e pagos por você."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Já tenho Instagram. Preciso de um site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O Instagram fala com quem já te segue. O site responde quem está procurando o serviço agora e ainda não conhece a sua empresa. Um ajuda o outro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Já tenho um site. Preciso fazer outro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nem sempre. Me mande o endereço e eu digo se um ajuste resolve ou se compensa refazer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Meu site vai aparecer no Google e no ChatGPT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eu entrego o site preparado para isso, sem cobrar à parte. A posição ninguém garante, porque também depende da concorrência, das suas avaliações e do tempo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quem escreve os textos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eu escrevo, a partir do que você me conta sobre a empresa e os clientes. Você revisa e aprova."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto do meu tempo o projeto vai tomar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A conversa inicial, o envio do material e as aprovações. O resto é comigo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "E depois que o site estiver no ar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Você tem 14 dias de suporte. Depois, pode seguir por conta própria ou contratar a manutenção mensal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Você atende fora de Bragança Paulista?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O projeto acontece todo online, então atendo empresas de qualquer cidade."
+      }
+    }
   ]
 }
 </script>
@@ -73,14 +159,15 @@
     </a>
 
     <nav class="nav-desktop" aria-label="Navegação principal">
-      <a class="nav-link" href="#trabalhos">Trabalhos</a>
-      <a class="nav-link" href="#servicos">Serviços</a>
-      <a class="nav-link" href="#depoimentos">Depoimentos</a>
+      <a class="nav-link" href="#previa">Veja um exemplo</a>
+      <a class="nav-link" href="#trabalhos">Projetos</a>
+      <a class="nav-link" href="#servicos">Formatos</a>
+      <a class="nav-link" href="#duvidas">Dúvidas</a>
     </nav>
 
     <div class="cabecalho-acoes">
-      <a class="btn btn-primario btn-cta-header" data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#">
-        Falar agora
+      <a class="btn btn-primario btn-cta-header" data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">
+        pedir orçamento
       </a>
       <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
         <span></span><span></span><span></span>
@@ -93,171 +180,356 @@
 <div class="menu-mobile" id="menu-mobile">
   <nav aria-label="Navegação mobile">
     <ul>
-      <li><a href="#inicio">Início</a></li>
-      <li><a href="#trabalhos">Trabalhos</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#previa">Veja um exemplo</a></li>
+      <li><a href="#trabalhos">Projetos</a></li>
+      <li><a href="#servicos">Formatos</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
     </ul>
-    <a class="btn btn-primario btn-bloco" data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#">
-      Pedir orçamento
+    <a class="btn btn-primario btn-bloco" data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">
+      pedir orçamento
     </a>
   </nav>
 </div>
 
 <main id="conteudo">
 
-  <!-- ====================== HERO ====================== -->
-  <section class="hero" id="inicio">
-    <div class="hero-fundo">
-      <img src="/assets/img/hero-bg.webp" alt="" aria-hidden="true" fetchpriority="high">
+  <!-- ====================== 1. ABERTURA ====================== -->
+  <section class="abre" id="inicio">
+    <div class="abre-texto">
+      <h1>Quando procuram o&nbsp;que você faz, sua&nbsp;empresa <span class="marca-texto">aparece?</span></h1>
+      <p class="abre-apoio">
+        Eu crio sites e landing pages preparados para quem procura.
+        O cliente entende o que você faz antes de chamar, e a conversa de venda começa mais adiantada.
+      </p>
+      <div class="acoes">
+        <a class="btn btn-cheio" data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">pedir meu orçamento <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="link-forte" href="#trabalhos">ver projetos</a>
+      </div>
+      <p class="abre-nota">Seis perguntas rápidas e a conversa segue no WhatsApp, direto comigo.</p>
     </div>
-    <div class="hero-grade" aria-hidden="true"></div>
+    <figure class="abre-foto">
+      <img src="/assets/img/vitor-monteiro-retrato.webp"
+           srcset="/assets/img/vitor-monteiro-retrato-640.webp 640w, /assets/img/vitor-monteiro-retrato.webp 1087w"
+           sizes="(min-width: 960px) 42vw, 100vw"
+           width="1087" height="1447" alt="Vitor Monteiro, fundador da APNS Sites, sentado à mesa de um café" fetchpriority="high">
+      <figcaption>
+        <strong>Vitor Monteiro</strong>
+        <span>Mais de 7 anos de experiência e de 50 sites criados</span>
+      </figcaption>
+    </figure>
+  </section>
 
-    <div class="container hero-inner">
-      <div>
-        <p class="selo"><span class="selo-ponto"></span> Aceitando novos projetos</p>
-
-        <h1 class="hero-titulo">
-          <span class="linha-1">Sua empresa evoluiu</span>
-          <span class="linha-2">O site ficou para <em class="texto-marca">trás</em></span>
-        </h1>
-
-        <p class="hero-texto">
-          Está na sua lista há meses, e sempre aparece algo mais urgente.
-          Eu assumo o projeto inteiro e te devolvo pronto.
-        </p>
-
-        <div class="hero-acoes">
-          <a class="btn btn-primario" href="#trabalhos">Ver projetos no ar</a>
-          <a class="btn btn-contorno" data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#">
-            Pedir orçamento
-          </a>
-        </div>
-
-        <div class="hero-provas" id="lista-numeros">
-          <!-- montado por js/main.js a partir de dados.js -->
+  <!-- ====================== 2. O TESTE ====================== -->
+  <section class="faixa faixa-laranja previa" id="previa">
+    <div class="container previa-grade">
+      <div class="previa-texto">
+        <h2>Escreva o que seu cliente procura</h2>
+        <p class="previa-apoio">O exemplo muda enquanto você escreve.</p>
+        <form class="previa-form" novalidate>
+          <p class="previa-frase">
+            <label for="previa-oque">Procuro</label>
+            <input id="previa-oque" type="text" placeholder="contador" autocomplete="off" maxlength="40" enterkeyhint="done">
+            <label for="previa-onde">em</label>
+            <input id="previa-onde" type="text" placeholder="sua cidade" autocomplete="off" maxlength="40" enterkeyhint="done">
+          </p>
+        </form>
+        <div class="previa-exemplos" role="group" aria-label="Exemplos prontos">
+          <button type="button">dentista</button>
+          <button type="button">advogado</button>
+          <button type="button">barbearia</button>
+          <button type="button">loja de tintas</button>
         </div>
       </div>
 
-      <!-- Cartão de apresentação -->
-      <aside class="hero-cartao revelar">
-        <div class="hero-cartao-topo">
-          <img src="/assets/img/vitor-monteiro.webp" alt="Foto de Vitor Monteiro" width="58" height="58" loading="lazy">
-          <div>
-            <strong>Vitor Monteiro</strong>
-            <span>Fundador · APNS Sites</span>
+      <figure class="previa-figura">
+        <div class="previa-pagina" role="img" aria-label="Exemplo de página">
+          <div class="previa-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14M20 20l-4-4"/></svg><span data-previa="busca">contador em sua cidade</span></div>
+          <div class="previa-corpo">
+            <div class="previa-menu"><b>Sua empresa</b><span>serviços</span><span>dúvidas</span><span>contato</span></div>
+            <p class="previa-titulo"><mark data-previa="oque">Contador</mark> em <mark data-previa="onde">sua cidade</mark></p>
+            <p class="previa-sub">Veja como funciona, tire suas dúvidas e peça um orçamento.</p>
+            <span class="previa-botao">pedir orçamento</span>
+            <ul><li>O que está incluso</li><li>Como funciona</li><li>Dúvidas frequentes</li></ul>
           </div>
         </div>
+        <figcaption>Exemplo ilustrativo. O design é feito para a sua empresa.</figcaption>
+      </figure>
 
-        <!-- Os quatro pilares do manual da marca -->
-        <ul class="hero-beneficios pilares">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="m17 7 4-4M18 3h3v3"/></svg>
-            <span><strong>Estratégia</strong> entender a empresa antes de desenhar a tela</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
-            <span><strong>Design</strong> o site no nível que a sua empresa já tem hoje</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg>
-            <span><strong>Desenvolvimento</strong> abre em menos de 2 segundos no celular</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-6"/></svg>
-            <span><strong>Resultados</strong> prazo combinado e sem você precisar cobrar</span>
-          </li>
-        </ul>
-      </aside>
-    </div>
-
-    <div class="scroll-dica" aria-hidden="true">
-      <span>Role</span>
-      <img src="/assets/icons/scroll.svg" alt="" width="22" height="22">
+      <a class="btn btn-carvao previa-pedido" id="previa-pedido" href="#" data-zap="Olá! Vi a prévia no site da APNS e quero uma página para a minha empresa.">quero uma página assim <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </section>
 
-  <!-- ====================== TRABALHOS ====================== -->
-  <section class="secao secao-alt" id="trabalhos">
+  <!-- ====================== 3. A SEGUNDA PERGUNTA ====================== -->
+  <section class="faixa faixa-creme encontro" id="encontram">
     <div class="container">
-      <header class="projetos-cabecalho revelar">
-        <div class="secao-cabecalho" style="margin-bottom:0">
-          <p class="sobretitulo">Projetos no ar</p>
-          <h2 class="secao-titulo">Empresas que já resolveram isso</h2>
-        </div>
-
-        <div class="carrossel-controles" style="margin-top:0">
-          <button class="carrossel-btn" type="button" data-carrossel="anterior" aria-label="Projeto anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-          </button>
-          <button class="carrossel-btn" type="button" data-carrossel="proximo" aria-label="Próximo projeto">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </header>
-
-      <div class="carrossel">
-        <div class="carrossel-trilho" id="trilho-projetos">
-          <!-- montado por js/main.js a partir de dados.js -->
-        </div>
-        <div class="carrossel-pontos" style="margin-left:0;justify-content:center"></div>
+      <div class="encontro-topo">
+        <h2>E quando te procuram, o&nbsp;que encontram?</h2>
+        <p>
+          Se a página não responde, a dúvida vai para o seu WhatsApp.
+          Se ela responde, quem chega já sabe o que quer.
+        </p>
       </div>
 
-      <p class="carrossel-nota">
-        Arraste para o lado ou use as setas para ver todos os projetos.
+      <div class="conversas">
+        <figure class="conversa">
+          <figcaption>Sem uma página que explica</figcaption>
+          <div class="zap">
+            <div class="zap-topo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span class="zap-foto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9M3 22a9 8 0 0 1 18 0z"/></svg></span>
+              <p><b>Cliente novo</b><small>online</small></p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            </div>
+            <div class="conversa-tela">
+              <p class="zap-dia">Hoje</p>
+              <p class="balao com-ponta">Oi<small class="zap-hora">14:02</small></p>
+              <p class="balao">Quanto custa?<small class="zap-hora">14:02</small></p>
+              <p class="balao balao-meu com-ponta">Olá! Me conta o que você precisa, por favor<small class="zap-hora">14:05 <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="lida"><path d="M1 6.5 4.5 10 12 1.500M8 9l1 1L18 1.5"/></svg></small></p>
+              <p class="balao com-ponta">Só queria saber o preço mesmo<small class="zap-hora">14:31</small></p>
+            </div>
+            <div class="zap-pe" aria-hidden="true"><span>Mensagem</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
+          </div>
+        </figure>
+        <figure class="conversa">
+          <figcaption>Com uma página que prepara</figcaption>
+          <div class="zap">
+            <div class="zap-topo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span class="zap-foto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9M3 22a9 8 0 0 1 18 0z"/></svg></span>
+              <p><b>Marina</b><small>online</small></p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            </div>
+            <div class="conversa-tela">
+              <p class="zap-dia">Hoje</p>
+              <p class="balao com-ponta">Olá! Vi a página de abertura de empresa e quero começar.
+                <span><b>Nome:</b> Marina</span>
+                <span><b>Preciso de:</b> abrir MEI e emitir nota</span>
+                <span><b>Quando:</b> ainda este mês</span>
+                <span><b>Dúvida:</b> atendem por videochamada?</span>
+                <small class="zap-hora">14:02</small>
+              </p>
+              <p class="balao balao-meu com-ponta">Oi, Marina! Atendemos sim. Pode ser amanhã às 10h?<small class="zap-hora">14:04 <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="lida"><path d="M1 6.5 4.5 10 12 1.500M8 9l1 1L18 1.5"/></svg></small></p>
+            </div>
+            <div class="zap-pe" aria-hidden="true"><span>Mensagem</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></div>
+          </div>
+        </figure>
+      </div>
+      <p class="conversas-nota">Conversas ilustrativas, com um escritório de contabilidade como exemplo.</p>
+
+      <dl class="caminho">
+        <div>
+          <dt>Aparecer</dt>
+          <dd>Textos com as palavras que o seu cliente usa quando procura, prontos para o Google e para as IAs.</dd>
+        </div>
+        <div>
+          <dt>Convencer</dt>
+          <dd>O que você faz, para quem serve e por que confiar, na ordem em que o cliente pergunta.</dd>
+        </div>
+        <div>
+          <dt>Preparar</dt>
+          <dd>As perguntas certas antes do WhatsApp, para você entrar na conversa já sabendo o que a pessoa precisa.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ====================== 4. PROJETOS ====================== -->
+  <section class="faixa projetos" id="trabalhos">
+    <div class="container">
+      <div class="projetos-topo">
+        <h2>Veja o que encontram quando procuram por eles</h2>
+        <div class="filtros" role="group" aria-label="Filtrar projetos por tipo"></div>
+      </div>
+      <div class="projetos-grade" id="lista-projetos">
+        <!-- montado por js/main.js a partir de dados.js -->
+      </div>
+      <button class="btn btn-linha projetos-mais" type="button" id="ver-mais" aria-controls="mais-projetos" aria-expanded="false">ver mais projetos</button>
+      <div class="trilho" id="mais-projetos" hidden>
+        <div class="trilho-topo">
+          <h3>Mais projetos</h3>
+          <div class="trilho-setas">
+            <button type="button" data-passo="-1" aria-label="Projetos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button type="button" data-passo="1" aria-label="Próximos projetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="trilho-lista" tabindex="0" role="region" aria-label="Mais projetos, role para o lado"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== 5. FORMATOS ====================== -->
+  <section class="faixa faixa-escura formatos" id="servicos">
+    <div class="container">
+      <h2>Qual site resolve o&nbsp;seu&nbsp;caso?</h2>
+      <ul class="formatos-lista">
+        <li class="formato">
+          <h3>Landing page</h3>
+          <p>Para vender um serviço ou produto específico, com ou sem anúncio. Explica a oferta, tira as dúvidas e faz as perguntas antes do WhatsApp.</p>
+          <p class="formato-prazo"><strong>7</strong> dias úteis, no máximo</p>
+          <a class="formato-link" href="#" data-servico="Landing Page" data-zap="Olá! Vim pelo site da APNS e quero falar sobre: Landing Page.">quero este <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </li>
+        <li class="formato">
+          <h3>One page</h3>
+          <p>Para quem presta serviço e precisa do essencial em um endereço próprio, tudo em uma página só.</p>
+          <p class="formato-prazo"><strong>20</strong> dias úteis, no máximo</p>
+          <a class="formato-link" href="#" data-servico="One Page" data-zap="Olá! Vim pelo site da APNS e quero falar sobre: One Page.">quero este <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </li>
+        <li class="formato">
+          <h3>Site institucional</h3>
+          <p>Para quem é pesquisado antes de ser contratado. Cada serviço ganha a própria página e mais um caminho para ser encontrado.</p>
+          <p class="formato-prazo"><strong>20</strong> dias úteis, no máximo</p>
+          <a class="formato-link" href="#" data-servico="Site Institucional" data-zap="Olá! Vim pelo site da APNS e quero falar sobre: Site Institucional.">quero este <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </li>
+        <li class="formato">
+          <h3>Site interativo</h3>
+          <p>Para marcas, eventos e lançamentos que querem ser lembrados, com animação e sem perder a clareza.</p>
+          <p class="formato-prazo"><strong>25</strong> dias úteis, no máximo</p>
+          <a class="formato-link" href="#" data-servico="Site Interativo" data-zap="Olá! Vim pelo site da APNS e quero falar sobre: Site Interativo.">quero este <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </li>
+        <li class="formato">
+          <h3>Loja virtual</h3>
+          <p>Para vender pela internet, com catálogo, frete e pagamento funcionando.</p>
+          <p class="formato-prazo"><strong>40</strong> dias úteis, no máximo</p>
+          <a class="formato-link" href="#" data-servico="Loja Virtual" data-zap="Olá! Vim pelo site da APNS e quero falar sobre: Loja Virtual.">quero este <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </li>
+      </ul>
+      <p class="formatos-nota">
+        O prazo conta a partir do dia em que recebo todo o material.
+        Precisa só de um link para a bio do Instagram?
+        <a href="#" data-servico="Página Bio" data-zap="Olá! Vim pelo site da APNS e quero falar sobre: Página Bio.">Também faço</a>.
       </p>
     </div>
   </section>
 
-  <!-- ====================== SERVIÇOS ====================== -->
-  <section class="secao" id="servicos">
-    <div class="container">
-      <header class="secao-cabecalho revelar">
-        <p class="sobretitulo">Serviços</p>
-        <h2 class="secao-titulo">Tipos de sites</h2>
-        <p class="secao-descricao">
-          Escolha o formato mais próximo do que a sua empresa precisa, e eu
-          te digo com franqueza se é esse mesmo o caminho.
-        </p>
-      </header>
+  <!-- ====================== 6. COMO FUNCIONA ====================== -->
+  <section class="faixa faixa-creme jornada" id="como-funciona">
+    <div class="container jornada-grade">
+      <div class="jornada-titulo">
+        <h2>O que acontece depois que você me&nbsp;chama</h2>
+        <p>Você aprova cada etapa. Eu cuido do resto.</p>
+        <a class="btn btn-carvao" data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">começar pelo orçamento <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <ol class="etapas">
+        <li>
+          <h3>Conversa</h3>
+          <p>Você responde seis perguntas aqui no site. Eu volto com o formato indicado, o prazo e o valor.</p>
+        </li>
+        <li>
+          <h3>Contrato e material</h3>
+          <p>Contrato assinado e um grupo no WhatsApp para reunir logo, fotos e acessos em um lugar só.</p>
+        </li>
+        <li>
+          <h3>Textos e design</h3>
+          <p>Eu escrevo e desenho. Você vê como o site fica no computador e no celular antes de ele ser construído.</p>
+        </li>
+        <li>
+          <h3>Construção</h3>
+          <p>Site montado e testado, com os contatos chegando no seu WhatsApp, e-mail ou planilha.</p>
+        </li>
+        <li>
+          <h3>Entrega</h3>
+          <p>Site no ar, com os acessos e uma cópia de segurança nas suas mãos.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      <div class="servicos-grid revelar-grupo" id="lista-servicos">
+  <!-- ====================== 7. COMPROMISSO ====================== -->
+  <section class="faixa compromisso" id="compromisso">
+    <div class="container compromisso-grade">
+      <div class="garanto">
+        <h2>O que eu garanto</h2>
+        <ul>
+          <li>O design só vira site depois da sua aprovação</li>
+          <li>Erro meu é corrigido sem custo</li>
+          <li>14 dias de suporte depois da entrega</li>
+          <li>Os acessos do site são seus</li>
+        </ul>
+      </div>
+      <div class="nao-prometo">
+        <h2>O que eu não prometo</h2>
+        <ul>
+          <li>Primeiro lugar no Google</li>
+          <li>Que o ChatGPT vai indicar você</li>
+          <li>Um número de vendas</li>
+        </ul>
+        <p>Ninguém controla isso, e desconfie de quem disser que controla. O que dá para controlar é a preparação, e essa parte eu entrego.</p>
+      </div>
+      <p class="quem">
+        <strong>Você fala direto com quem faz.</strong>
+        Trabalho há mais de 7 anos com marketing e desenvolvimento de sites: texto, design, anúncio e código.
+        Seu projeto não passa de mão em mão, e você não explica a mesma coisa duas vezes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================== 8. DEPOIMENTOS (some se a lista estiver vazia) ====================== -->
+  <section class="faixa faixa-escura" id="depoimentos" hidden>
+    <div class="container">
+      <h2>O que dizem os clientes</h2>
+      <div class="depoimentos-grid" id="lista-depoimentos">
         <!-- montado por js/main.js a partir de dados.js -->
       </div>
     </div>
   </section>
 
-  <!-- ====================== DEPOIMENTOS ====================== -->
-  <section class="secao secao-alt" id="depoimentos">
-    <div class="container">
-      <header class="secao-cabecalho centro revelar">
-        <p class="sobretitulo">Depoimentos</p>
-        <h2 class="secao-titulo">Veja o que eles dizem</h2>
-      </header>
-
-      <div class="depoimentos-grid revelar-grupo" id="lista-depoimentos">
-        <!-- montado por js/main.js a partir de dados.js -->
+  <!-- ====================== 9. DÚVIDAS ====================== -->
+  <section class="faixa faixa-escura duvidas" id="duvidas">
+    <div class="container duvidas-grade">
+      <h2>Antes de você me chamar</h2>
+      <div class="duvidas-lista">
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Depende do formato e do tamanho do projeto. Você responde as perguntas e eu volto com o valor, sem compromisso. Hospedagem e domínio são contratados e pagos por você.</p>
+          </details>
+          <details>
+            <summary>Já tenho Instagram. Preciso de um site?</summary>
+            <p>O Instagram fala com quem já te segue. O site responde quem está procurando o serviço agora e ainda não conhece a sua empresa. Um ajuda o outro.</p>
+          </details>
+          <details>
+            <summary>Já tenho um site. Preciso fazer outro?</summary>
+            <p>Nem sempre. Me mande o endereço e eu digo se um ajuste resolve ou se compensa refazer.</p>
+          </details>
+          <details>
+            <summary>Meu site vai aparecer no Google e no ChatGPT?</summary>
+            <p>Eu entrego o site preparado para isso, sem cobrar à parte. A posição ninguém garante, porque também depende da concorrência, das suas avaliações e do tempo.</p>
+          </details>
+          <details>
+            <summary>Quem escreve os textos?</summary>
+            <p>Eu escrevo, a partir do que você me conta sobre a empresa e os clientes. Você revisa e aprova.</p>
+          </details>
+          <details>
+            <summary>Quanto do meu tempo o projeto vai tomar?</summary>
+            <p>A conversa inicial, o envio do material e as aprovações. O resto é comigo.</p>
+          </details>
+          <details>
+            <summary>E depois que o site estiver no ar?</summary>
+            <p>Você tem 14 dias de suporte. Depois, pode seguir por conta própria ou contratar a manutenção mensal.</p>
+          </details>
+          <details>
+            <summary>Você atende fora de Bragança Paulista?</summary>
+            <p>Sim. O projeto acontece todo online, então atendo empresas de qualquer cidade.</p>
+          </details>
       </div>
     </div>
   </section>
 
-  <!-- ====================== CHAMADA FINAL ====================== -->
-  <section class="cta-final">
+  <!-- ====================== 10. CHAMADA FINAL ====================== -->
+  <section class="faixa faixa-laranja fecho">
+    <img class="fecho-marca" src="/assets/img/logo-apns-creme.webp" alt="" width="640" height="322" loading="lazy" aria-hidden="true">
     <div class="container">
-      <div class="cta-caixa revelar">
-        <p class="sobretitulo" style="justify-content:center">Vamos resolver</p>
-        <h2>Tire isso da sua lista</h2>
-        <p>
-          Me conte o que a sua empresa faz e o que te incomoda no site de
-          hoje. Eu respondo com um caminho e um valor, sem compromisso.
-        </p>
-        <div class="hero-acoes">
-          <a class="btn btn-primario" data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#">
-            Pedir orçamento no WhatsApp
-          </a>
-          <a class="btn btn-contorno" data-email href="#">Enviar um e-mail</a>
-        </div>
+      <h2>Quem procura o&nbsp;que você faz <span class="marca-texto">encontra&nbsp;o&nbsp;quê?</span></h2>
+      <p>Me conte o que a sua empresa faz e o que você precisa. Eu respondo com o formato certo, o prazo e o valor.</p>
+      <div class="acoes">
+        <a class="btn btn-carvao" data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">pedir meu orçamento <span class="btn-seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="link-forte" data-email href="#">prefiro e-mail</a>
       </div>
+      <p class="fecho-quem">
+        <img src="/assets/img/vitor-monteiro.webp" alt="" width="56" height="56" loading="lazy">
+        Quem responde sou eu, Vitor
+      </p>
     </div>
   </section>
 
@@ -271,8 +543,8 @@
       <div class="rodape-marca">
         <img src="/assets/img/logo-apns-creme.webp" alt="APNS Sites" width="640" height="322" loading="lazy">
         <p>
-          Sites estratégicos para grandes resultados. Do planejamento
-          ao resultado, com estratégia, design e desenvolvimento.
+          Sites e landing pages para empresas que querem ser
+          encontradas por quem procura o que elas fazem.
         </p>
         <div class="redes">
           <a data-rede="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram">
@@ -290,8 +562,9 @@
       <div>
         <h3>Institucional</h3>
         <ul class="rodape-lista">
-          <li><a href="#trabalhos">Trabalhos</a></li>
-          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#trabalhos">Projetos</a></li>
+          <li><a href="#servicos">Formatos</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
           <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
           <li><a href="/politica-de-cookies/">Política de Cookies</a></li>
           <li><a href="#" data-cookies>Preferências de cookies</a></li>
@@ -302,7 +575,7 @@
         <h3>Contato</h3>
         <ul class="rodape-lista">
           <li>
-            <a data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#">
+            <a data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.05 21.8h-.02a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.77 9.77 0 0 1-1.5-5.22c0-5.4 4.4-9.8 9.81-9.8 2.62 0 5.08 1.03 6.93 2.88a9.74 9.74 0 0 1 2.87 6.93c0 5.4-4.4 9.8-9.79 9.8m8.34-18.14A11.71 11.71 0 0 0 12.05 0C5.55 0 .26 5.29.26 11.79c0 2.08.54 4.1 1.57 5.89L.16 24l6.46-1.69a11.74 11.74 0 0 0 5.42 1.38h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.45-8.34"/></svg>
               Falar via WhatsApp
             </a>
@@ -314,7 +587,7 @@
             </a>
           </li>
           <li>
-            <a data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#">
+            <a data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#">
               Pedir orçamento
             </a>
           </li>
@@ -340,14 +613,14 @@
 </footer>
 
 <!-- Botão flutuante do WhatsApp -->
-<a class="zap-flutuante" data-zap="Olá! Vim direto do seu portfólio. Gostaria de fazer um orçamento para meu negócio." href="#" aria-label="Falar no WhatsApp">
+<a class="zap-flutuante" data-zap="Olá! Vim pelo site da APNS e quero um orçamento para a minha empresa." href="#" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.02a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.71.97.99-3.62-.23-.37a9.77 9.77 0 0 1-1.5-5.22c0-5.4 4.4-9.8 9.81-9.8 2.62 0 5.08 1.03 6.93 2.88a9.74 9.74 0 0 1 2.87 6.93c0 5.4-4.4 9.8-9.79 9.8m8.34-18.14A11.71 11.71 0 0 0 12.05 0C5.55 0 .26 5.29.26 11.79c0 2.08.54 4.1 1.57 5.89L.16 24l6.46-1.69a11.74 11.74 0 0 0 5.42 1.38h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.45-8.34"/></svg>
-  <span>Falar agora</span>
+  <span>falar agora</span>
 </a>
 
 <script src="/js/dados.js"></script>
-<script src="/js/carousel.js"></script>
 <script src="/js/main.js"></script>
+<script src="/js/previa.js"></script>
 <script src="/js/lead.js"></script>
 <script src="/js/consentimento.js"></script>
 </body>
