@@ -246,7 +246,7 @@
           <button class="lead-seta" type="button" data-fechar aria-label="Fechar a conversa">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           </button>
-          <span class="zap-foto"><img src="/assets/img/vitor-monteiro.webp" alt="" width="44" height="44"></span>
+          <span class="zap-foto"><img src="/assets/img/vitor-monteiro.webp?v=2026-12-25" alt="" width="44" height="44"></span>
           <p><b id="lead-titulo">Vitor, da APNS Sites</b><small class="lead-status"></small></p>
           <button class="lead-x" type="button" data-fechar aria-label="Fechar a conversa">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
